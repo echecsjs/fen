@@ -63,6 +63,7 @@ function makeWarning(message: string): ParseWarning {
 function parsePlacement(
   placement: string,
   onError?: (error: ParseError) => void,
+  // eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 ): Map<Square, Piece> | null {
   const board = new Map<Square, Piece>();
   const ranks = placement.split('/');
@@ -120,6 +121,7 @@ function parsePlacement(
 const CASTLING_PATTERN = /^(?:-|K?Q?k?q?)$/;
 const EN_PASSANT_PATTERN = /^[a-h][36]$/;
 
+// eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 function parseCastling(castling: string): CastlingRights | null {
   return CASTLING_PATTERN.test(castling) && castling.length > 0
     ? {
@@ -183,6 +185,7 @@ function stringifyCastling(rights: CastlingRights): string {
   return result.length > 0 ? result : '-';
 }
 
+// eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 function parse(input: string, options?: ParseOptions): PositionData | null {
   const content = input.replace(/^\u{FEFF}/u, '').trim();
 

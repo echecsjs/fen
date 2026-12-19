@@ -4,6 +4,8 @@ import { STARTING_FEN, parse, stringify } from '../index.js';
 
 import type { ParseError, ParseWarning } from '../index.js';
 
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
 const STARTING = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
 describe('parse — failure cases', () => {
@@ -45,7 +47,7 @@ describe('parse — failure cases', () => {
   });
 
   it('strips BOM', () => {
-    expect(parse('\u{FEFF}' + STARTING)).not.toBeNull();
+    expect(parse(BYTE_ORDER_MARK + STARTING)).not.toBeNull();
   });
 });
 
